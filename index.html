@@ -2,124 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#020914">
-<title>HOLOSENSE X | Anatomy Lab</title>
+<title>HOLOSENSE X | Real Anatomy Lab</title>
 <style>
-:root{--cyan:#52eaff;--line:#1a7896;--panel:rgba(3,17,32,.96);--muted:#91b8ca}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020914;color:#e4fbff;font-family:Arial,Helvetica,sans-serif;overscroll-behavior:none}
-#app{height:100dvh;display:grid;grid-template-rows:54px minmax(0,1fr) 78px;gap:7px;padding:7px;background:radial-gradient(ellipse at 50% 35%,#0b2942,#020914 72%)}
-header,.panel,footer,#stage{border:1px solid rgba(65,220,255,.38);border-radius:12px;background:var(--panel);box-shadow:inset 0 0 22px #00cfff0d}
-header{display:flex;align-items:center;justify-content:space-between;padding:7px 13px}
-.brand{font-size:17px;font-weight:900;letter-spacing:3px;color:var(--cyan)}.sub{font-size:8px;letter-spacing:1.5px;color:var(--muted);margin-top:3px}
-.status{text-align:right;font-size:8px;line-height:1.5;color:#8dffcb}
-main{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:7px;min-height:0}
-.panel{padding:8px;overflow:auto;min-width:0}h3{font-size:9px;letter-spacing:1.3px;color:var(--cyan);margin:0 0 10px}
-.metric{padding:8px 0;border-bottom:1px solid #17445a}.metric span{display:block;color:var(--muted);font-size:7px;letter-spacing:1px}.metric b{display:block;font-size:12px;margin-top:5px}
-.small{font-size:8px;line-height:1.5;color:#86adbf;margin-top:10px}
-#stage{position:relative;overflow:hidden;min-height:0;background:radial-gradient(ellipse at center,#0a2940,#020914 72%)}
-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
-.hud{position:absolute;pointer-events:none;z-index:2;color:#9bf3ff;font-size:8px;letter-spacing:1px;text-shadow:0 0 8px #00cfff}
-.tl{top:10px;left:10px}.tr{top:10px;right:10px;text-align:right}.bl{bottom:10px;left:10px}
-#loading{position:absolute;inset:0;z-index:5;background:#020a15ed;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#a9efff;font-size:12px;line-height:1.7}
-#loading.hide{display:none}.progress{height:5px;background:#15364a;border-radius:8px;overflow:hidden;width:min(230px,80%);margin:12px auto}.progress i{display:block;height:100%;width:0;background:#52eaff}
-footer{padding:7px;display:flex;justify-content:center;align-content:center;align-items:center;gap:6px;flex-wrap:wrap;overflow:auto}
-button,select{border:1px solid #287f98;border-radius:8px;padding:9px 10px;background:#061b2b;color:#c9f6ff;font-size:9px;font-weight:700;letter-spacing:.5px}
-button.active{background:#0b5870;border-color:#59edff;box-shadow:0 0 12px #00cfff44;color:#fff}
-button:disabled,select:disabled{opacity:.45}
-@media(max-width:600px){
- #app{padding:5px;gap:5px;grid-template-rows:49px minmax(0,1fr) 100px}
- main{grid-template-columns:65px minmax(0,1fr) 70px;gap:4px}
- .panel{padding:5px}h3{font-size:7px;letter-spacing:.5px}.metric{padding:7px 0}.metric span{font-size:6px}.metric b{font-size:9px}.small{font-size:6.5px}
- .brand{font-size:14px}.sub{font-size:6px}.status{font-size:7px}
- button,select{font-size:8px;padding:8px 8px}.hud{font-size:7px}
-}
+:root{color-scheme:dark;--cyan:#52eaff}*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020914;color:#e7fbff;font-family:Arial,Helvetica,sans-serif}
+#app{height:100dvh;display:grid;grid-template-rows:48px minmax(0,1fr);background:radial-gradient(ellipse at 50% 0%,#0b2942,#020914 65%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #1a7896;background:#031323;box-shadow:0 0 18px #00cfff18;z-index:2}
+.brand{font-size:15px;font-weight:900;letter-spacing:3px;color:var(--cyan)}.sub{font-size:8px;letter-spacing:1.3px;color:#91b8ca;margin-top:3px}
+.status{font-size:8px;letter-spacing:1px;color:#8dffcb;text-align:right}main{min-height:0;position:relative}
+iframe{display:block;width:100%;height:100%;border:0;background:#020914}
+#fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;background:#020914;color:#c9f6ff;font-size:14px}a{color:#52eaff}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
 </head>
-<body>
-<div id="app">
-<header>
- <div><div class="brand">HOLOSENSE X</div><div class="sub">REAL ANATOMY · INTERACTIVE 3D LAB</div></div>
- <div class="status">● ANATOMY ENGINE<br><span id="status">CONNECTING…</span></div>
-</header>
-<main>
- <aside class="panel"><h3>SCANNER</h3>
-  <div class="metric"><span>RANGE</span><b>-- cm</b></div>
-  <div class="metric"><span>STATUS</span><b style="color:#8dffcb">DEMO</b></div>
-  <div class="small">Radar and ESP32 readings will be connected after hardware setup.</div>
- </aside>
- <section id="stage">
-  <canvas id="view"></canvas>
-  <div class="hud tl">3D ANATOMICAL MODEL</div><div class="hud tr" id="layerLabel">SYSTEM: ALL</div>
-  <div class="hud bl">1 FINGER: ROTATE · 2 FINGERS: PINCH ZOOM</div>
-  <div id="loading"><div><b>Loading real human anatomy…</b><div class="progress"><i id="bar"></i></div><span id="loadmsg">Connecting to model server…</span></div></div>
- </section>
- <aside class="panel"><h3>BODY DATA</h3>
-  <div class="metric"><span>MODEL</span><b id="sexLabel">MALE</b></div>
-  <div class="metric"><span>STRUCTURES</span><b>147</b></div>
-  <div class="metric"><span>VIEW</span><b>3D</b></div>
-  <div class="small">Educational anatomy visualization. Not for diagnosis.</div>
- </aside>
-</main>
-<footer>
- <select id="sex"><option value="male">MALE</option><option value="female">FEMALE</option></select>
- <button class="active" data-layer="all">ALL</button>
- <button data-layer="skin">SKIN</button><button data-layer="muscles">MUSCLES</button>
- <button data-layer="skeleton">SKELETON</button><button data-layer="organs">ORGANS</button>
- <button data-layer="vessels">VESSELS</button><button data-layer="nerves">NERVES</button>
- <button data-layer="joints">JOINTS</button><button id="reset">RESET</button>
-</footer>
-</div>
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-
-const $=s=>document.querySelector(s),stage=$('#stage'),canvas=$('#view'),loading=$('#loading');
-const status=$('#status'),bar=$('#bar'),loadmsg=$('#loadmsg'),layerLabel=$('#layerLabel');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(32,1,.05,80);
-scene.add(new THREE.HemisphereLight(0xc9edff,0x29394b,1.8));
-const key=new THREE.DirectionalLight(0xffffff,2.0);key.position.set(3,5,6);scene.add(key);
-const rim=new THREE.DirectionalLight(0x32dcff,1.15);rim.position.set(-4,2,-4);scene.add(rim);
-let model=null,sex='male',activeLayer='all',rotX=0,rotY=0,zoom=3.8,drag=false,lastX=0,lastY=0,pointers=new Map(),pinchStart=0,pinchZoom=0;
-const systems=['skin','muscles','skeleton','organs','vessels','nerves','joints'];
-const target=new THREE.Vector3(0,.92,0);
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(stage);resize();
-function placeCamera(){const r=zoom;camera.position.set(target.x+Math.sin(rotY)*r,target.y+rotX*r*.45,target.z+Math.cos(rotY)*r);camera.lookAt(target)}
-function reset(){rotX=0;rotY=0;zoom=3.8;placeCamera()}
-function applyLayer(layer){activeLayer=layer;layerLabel.textContent='SYSTEM: '+layer.toUpperCase();if(model){model.traverse(o=>{if(o.name&&systems.includes(o.name.toLowerCase()))o.visible=layer==='all'||o.name.toLowerCase()===layer})}document.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('active',b.dataset.layer===layer))}
-async function loadModel(which){
- status.textContent='DOWNLOADING';loading.classList.remove('hide');loadmsg.textContent='Downloading '+which+' body model…';bar.style.width='0%';
- document.querySelectorAll('button,select').forEach(b=>b.disabled=true);
- try{
-  const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
-  const url=`https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-${which}.glb`;
-  const gltf=await loader.loadAsync(url,e=>{if(e.total){const pct=Math.round(e.loaded/e.total*100);bar.style.width=pct+'%';loadmsg.textContent='Loading 3D model… '+pct+'%'}});
-  if(model)scene.remove(model);model=gltf.scene;scene.add(model);sex=which;$('#sexLabel').textContent=which.toUpperCase();reset();applyLayer(activeLayer);loading.classList.add('hide');status.textContent='MODEL READY';
- }catch(e){console.error(e);status.textContent='LOAD ERROR';loadmsg.textContent='Model load failed. Check internet and refresh the page.'}
- finally{document.querySelectorAll('button,select').forEach(b=>b.disabled=false)}
-}
-function pinchDistance(){const p=[...pointers.values()];if(p.length<2)return 0;return Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
-canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){drag=true;lastX=e.clientX;lastY=e.clientY}else if(pointers.size===2){drag=false;pinchStart=pinchDistance();pinchZoom=zoom}});
-canvas.addEventListener('pointermove',e=>{
- if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pointers.size>=2){const d=pinchDistance();if(pinchStart>0&&d>0){zoom=Math.max(1.8,Math.min(8,pinchZoom*pinchStart/d));placeCamera()}return}
- if(drag&&pointers.size===1){rotY+=(e.clientX-lastX)*.008;rotX=Math.max(-.65,Math.min(.65,rotX+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY;placeCamera()}
-});
-function release(e){pointers.delete(e.pointerId);if(pointers.size===1){const p=[...pointers.values()][0];lastX=p.x;lastY=p.y;drag=true}else{drag=false;pinchStart=0}}
-canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
-canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(1.8,Math.min(8,zoom*Math.exp(e.deltaY*.001)));placeCamera()},{passive:false});
-document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>applyLayer(b.dataset.layer)));
-$('#sex').addEventListener('change',e=>loadModel(e.target.value));$('#reset').addEventListener('click',reset);
-loadModel(sex);
-function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
-</script>
-</body></html>
+<body><div id="app">
+<header><div><div class="brand">HOLOSENSE X</div><div class="sub">REAL HUMAN ANATOMY · INTERACTIVE 3D LAB</div></div><div class="status">● ANATOMY ATLAS<br>7 LAYERS · 2,198 PARTS</div></header>
+<main><iframe id="atlas" src="./anatomy/" title="Interactive 3D human anatomy atlas" allow="fullscreen"></iframe><div id="fallback">The anatomy atlas could not load.<br><a href="./anatomy/">Open the anatomy lab directly</a></div></main>
+</div><script>const f=document.getElementById('atlas');f.addEventListener('error',()=>document.getElementById('fallback').style.display='grid');</script></body></html>
